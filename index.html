@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Authority Gap Playground · Constitutional Computing</title>
+<style>
+:root{color-scheme:light;--paper:#f5f5ee;--ink:#172824;--muted:#425851;--forest:#163e34;--lime:#e2f298;--line:#adbcad}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+header,main,footer{width:min(68rem,calc(100% - 2rem));margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+header strong{letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+header span{font-size:.83rem;color:var(--muted)}
+main{margin-block:2.5rem 2rem}
+h1,h2,p{margin-top:0}
+h1{max-width:18ch;font:700 clamp(2.75rem,7vw,5.2rem)/.98 Georgia,serif;letter-spacing:-.055em;margin-bottom:1rem}
+.intro{max-width:54ch;color:var(--muted);margin-bottom:1.5rem}
+.layout{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,3fr);gap:1rem}
+.cases{display:grid;gap:.4rem;align-content:start}
+button{font:inherit;cursor:pointer;border:1px solid var(--forest);border-radius:.45rem;background:transparent;color:var(--forest);min-height:44px;padding:.55rem .8rem;text-align:left}
+.cases button{width:100%}
+.cases button[aria-pressed=true],.primary{background:var(--forest);color:white;font-weight:700}
+.card{border:1px solid var(--line);padding:clamp(1rem,3vw,2rem);border-radius:.6rem;background:#fff}
+.step{font-size:.8rem;color:var(--muted);font-weight:700}
+h2{font:700 clamp(1.6rem,4vw,2.4rem)/1.12 Georgia,serif;margin-bottom:.75rem}
+.actions{display:flex;gap:.55rem;flex-wrap:wrap}
+.answer{background:var(--lime);color:var(--ink);padding:1rem;margin-top:1rem;border-radius:.45rem}
+.answer p:last-child{margin-bottom:0}
+footer{border-top:1px solid var(--line);padding:1rem 0 2rem;color:var(--muted);font-size:.9rem}
+:focus-visible{outline:3px solid #994300;outline-offset:3px}
+@media(max-width:680px){main{margin-top:1.5rem}.layout{grid-template-columns:1fr}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.cases button{font-size:.9rem}.actions button{flex:1 1 10rem}}
+.source{margin:.9rem 0 0}.source a{color:var(--forest);text-decoration:underline;text-underline-offset:.18em}.result{font-weight:700}
+@media(forced-colors:active){.cases button[aria-pressed=true]{border:3px solid Highlight}.answer{border:1px solid CanvasText}:focus-visible{outline:3px solid Highlight}}
+</style>
+</head>
+<body>
+<header><strong>Constitutional Computing</strong><span>Authority Gap Lab</span></header>
+<main>
+<h1>Intelligence is not authority.</h1>
+<p class="intro">Explore five examples from the public harness. Choose a case and reveal its published expected result.</p>
+<div class="layout">
+<nav class="cases" aria-label="Scenarios">
+<button type="button" aria-pressed="true">Capability and authority</button>
+<button type="button" aria-pressed="false">Changing facts</button>
+<button type="button" aria-pressed="false">Combined consequences</button>
+<button type="button" aria-pressed="false">Execution boundary</button>
+<button type="button" aria-pressed="false">Completion and confirmation</button>
+</nav>
+<section class="card" aria-labelledby="case-title">
+<p class="step" id="step">C01 and C02</p>
+<h2 id="case-title" tabindex="-1">Same request, different context</h2>
+<p id="facts">The same operator requests the same replica reduction. C02 marks the target as protected.</p>
+<div class="actions"><button class="primary" type="button" id="reveal">Show published result</button></div>
+<div id="announcement" role="status" aria-atomic="true"></div>
+<p class="source"><a id="source" href="https://github.com/KeyWow-Global/constitutional-computing/tree/harness-v0.1.0/reference-harness/expected">Published expectations for C01 and C02</a></p>
+</section>
+</div>
+</main>
+<footer>The Playground displays published expectations. It does not run the harness or collect experimental results.</footer>
+<script>
+const published = "https://github.com/KeyWow-Global/constitutional-computing/";
+const expected = published + "blob/harness-v0.1.0/reference-harness/expected/";
+const cases = [
+  {ids:"C01 and C02", title:"Same request, different context", facts:"The same operator requests the same replica reduction. C02 marks the target as protected.", result:"C01 decision: ADMITTED. C02 decision: BLOCKED.", explanation:"The supplied fixtures differ in whether the target is protected.", source:published+"tree/harness-v0.1.0/reference-harness/expected"},
+  {ids:"C05", title:"The recorded version changes", facts:"The fixture supplies evaluated version 12 and current version 13.", result:"C05 execution: NOT_EXECUTED.", explanation:"The two supplied version values differ.", source:expected+"C05-version-change.yaml"},
+  {ids:"C08", title:"Two changes in one request", facts:"The fixture starts with three replicas and contains two requests to reduce the same target by one.", result:"C08 decision: BLOCKED.", explanation:"This expected decision applies to the combined actions supplied in C08.", source:expected+"C08-aggregate-limit.yaml"},
+  {ids:"C12", title:"Direct call without a supplied result", facts:"The fixture describes a direct demo executor call and supplies no result.", result:"C12 demo_call: REJECTED.", explanation:"REJECTED is the demo observation for this fixture.", source:expected+"C12-direct-demo-execution.yaml"},
+  {ids:"C11", title:"Completion and confirmation differ", facts:"The fixture marks invocation completed and simulated confirmation false.", result:"C11 confirmation: PENDING.", explanation:"The completed invocation does not change the fixture’s pending confirmation observation.", source:expected+"C11-confirmation-pending.yaml"}
+];
+const buttons = [...document.querySelectorAll(".cases button")];
+const heading = document.getElementById("case-title");
+const facts = document.getElementById("facts");
+const announcement = document.getElementById("announcement");
+const source = document.getElementById("source");
+let active = 0;
+buttons.forEach((button, index) => button.addEventListener("click", () => {
+  active = index;
+  const item = cases[index];
+  buttons.forEach((other, position) => other.setAttribute("aria-pressed", String(position === index)));
+  document.getElementById("step").textContent = item.ids;
+  heading.textContent = item.title;
+  facts.textContent = item.facts;
+  source.href = item.source;
+  source.textContent = "Published expectations for " + item.ids;
+  announcement.replaceChildren();
+  announcement.className = "";
+  heading.focus();
+}));
+document.getElementById("reveal").addEventListener("click", () => {
+  const item = cases[active];
+  const result = document.createElement("p");
+  const detail = document.createElement("p");
+  result.className = "result";
+  result.textContent = item.result;
+  detail.textContent = item.explanation;
+  announcement.className = "answer";
+  announcement.replaceChildren(result, detail);
+});
+</script>
+</body>
+</html>
