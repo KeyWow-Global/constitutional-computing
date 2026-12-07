@@ -14,6 +14,8 @@ Start with the [offline quickstart](quickstart/README.md) and the [Public Confor
 
 The suite checks expected observations on a fixed public corpus. It measures case-level agreement. The tests do not establish generalization, comparative performance, independent replication, or production security. The [experiment lineage](constitutional-computing-experiments/README.md) records historical results for later experiments. Their executable reproductions are outside the v0.1 harness. See the [harness guide](reference-harness/README.md).
 
+For a documented independent replay, use the [replication protocol](quickstart/REPLICATION.md).
+
 ## Read the research
 
 - **The Authority Gap** examines how authority, context, composition, evidence and adaptation shape governed autonomy. [Overview](research-papers/the-authority-gap/README.md) · [PDF](research-papers/the-authority-gap/the-authority-gap-research-paper-01.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.24224861)

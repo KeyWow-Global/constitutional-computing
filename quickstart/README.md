@@ -32,4 +32,6 @@ python3.12 -m venv .venv
 
 A matching run exits with code 0 and prints 14 rows with `matched: true`. Inspect C01 and C03 for admitted and unresolved examples. The reported runtime applies to the local synthetic suite.
 
+For recording and reporting a reproduction, use the [independent replication protocol](REPLICATION.md).
+
 See the [Public Conformance Suite](CONFORMANCE.md) for published inputs, expected observations, and interpretation.
