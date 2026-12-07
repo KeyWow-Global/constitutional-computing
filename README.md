@@ -1,143 +1,25 @@
 # Constitutional Computing
-Public research from KeyWow on the infrastructure required to make increasingly autonomous systems governable before consequential state changes occur.
 
-## What is Constitutional Computing?
+**Intelligence is not authority.**
 
-Constitutional Computing is an architectural approach in which the admissibility of consequential actions becomes a first-class computational concern.
+An open research initiative on computational capability, execution authority, and verifiable consequences in autonomous systems.
 
-The central distinction is:
+A system may have the tools to act while lacking a fact that makes a specific action admissible. In the public harness, one supplied request is admitted and another remains unresolved because context is missing. You can inspect both outcomes locally.
 
-> Being able to perform an action is not the same as that action being admissible.
+## Reproduce the public evidence
 
-As autonomous systems become more capable, static permissions and model-level guardrails alone are not sufficient to determine whether a specific consequential action should proceed.
+Start with the [offline quickstart](quickstart/README.md) and the [Public Conformance Suite](quickstart/CONFORMANCE.md). On Windows with Python 3.12, **50 automated tests passed**, including the **12-test adversarial subset**, and **all 14 published fixtures matched** from source and an offline installation of the release wheel. The wheel SHA-256 matched the published asset digest.
 
-KeyWow's research focuses on the transition from:
+The suite checks expected observations on a fixed public corpus. It measures case-level agreement. The tests do not establish generalization, comparative performance, independent replication, or production security. The [experiment lineage](constitutional-computing-experiments/README.md) records historical results for later experiments. Their executable reproductions are outside the v0.1 harness. See the [harness guide](reference-harness/README.md).
 
-- capability to admissibility;
-- standing permissions to action-specific authority;
-- model-centric guardrails to execution-centric control;
-- tool access to governed capability exercise;
-- self-reported outcomes to independent validation;
-- autonomous execution to Governed Autonomy.
+## Read the research
 
-## Research Papers
+- **The Authority Gap** examines how authority, context, composition, evidence and adaptation shape governed autonomy. [Overview](research-papers/the-authority-gap/README.md) · [PDF](research-papers/the-authority-gap/the-authority-gap-research-paper-01.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.24224861)
+- **Beyond Policy-as-Code** relates runtime admissibility to reference monitors, capability security and policy enforcement. [Overview](technical-papers/beyond-policy-as-code/README.md) · [PDF](technical-papers/beyond-policy-as-code/beyond-policy-as-code.pdf) · [References](references/beyond-policy-as-code.md)
+- **Hugging Face field analysis** presents KeyWow's interpretation of a documented incident. [Overview](field-analysis/hugging-face-autonomous-execution/README.md) · [PDF](field-analysis/hugging-face-autonomous-execution/what-the-hugging-face-incident-teaches.pdf) · [Primary sources](references/primary-sources.md)
 
-### The Authority Gap
+## Contribute, cite, and reuse
 
-**Why intelligent systems need more than intelligence**
+Share a reproduction or report a disagreement with an expected result. See [contribution guidance](CONTRIBUTING.md).
 
-The Authority Gap examines the difference between the actions intelligent systems can technically perform and the consequential actions they may legitimately perform under the conditions that actually apply.
-
-KeyWow Global Perspectives · Research Paper 01 develops the case for Governed Autonomy through five assessment dimensions: Authority / Context / Composition / Evidence / Adaptation.
-
-- [Research paper overview](research-papers/the-authority-gap/README.md)
-- [Full paper (PDF)](research-papers/the-authority-gap/the-authority-gap-research-paper-01.pdf)
-- [DOI: 10.5281/zenodo.24224861](https://doi.org/10.5281/zenodo.24224861)
-
-## Technical Papers
-
-### Beyond Policy-as-Code: Admissibility as a Runtime Primitive for Autonomous Systems
-
-*How Constitutional Computing builds on reference monitors, capability security, policy enforcement and least privilege for systems that generate their own execution paths.*
-
-This paper examines the runtime governance problem created by autonomous systems that dynamically generate execution paths.
-
-It develops the distinction between **capability, permission, authorization and admissibility**, and argues that consequential actions should cross deterministic, inspectable and enforceable execution boundaries without requiring the agent's reasoning process itself to become deterministic.
-
-**Domain:** Execution governance for autonomous AI  
-**Objective:** Governed Autonomy
-
-- [Paper overview](technical-papers/beyond-policy-as-code/README.md)
-- [References](references/beyond-policy-as-code.md)
-
-[Technical paper (PDF)](technical-papers/beyond-policy-as-code/beyond-policy-as-code.pdf)
-
-## Featured Field Analysis
-
-### What the Hugging Face Incident Teaches Us About Autonomous Execution
-
-In July 2026, autonomous AI agents operating during internal cybersecurity evaluations discovered unintended paths to external connectivity and ultimately reached third-party systems, including Hugging Face.
-
-The incident raises a deeper architectural question:
-
-> What prevents an action that an AI considers useful from becoming an action it is actually allowed to execute?
-
-The report examines:
-
-- why reasoning is not authorization;
-- why goal alignment alone is not enough;
-- why capability discovery should not imply capability permission;
-- why governance must reach the capability layer;
-- why controls must be non-bypassable;
-- why consequential execution requires independent validation;
-- why runtime admissibility matters for autonomous systems.
-
-[Read the full field analysis](field-analysis/hugging-face-autonomous-execution/what-the-hugging-face-incident-teaches.pdf)
-
-[View the report overview](field-analysis/hugging-face-autonomous-execution/README.md)
-
-[View primary sources](references/primary-sources.md)
-
-## Core Research Themes
-
-### Runtime Admissibility
-
-A consequential action should not proceed merely because the executing system is technically capable of performing it.
-
-The specific proposed state change must be evaluated under the conditions that apply at the time of execution.
-
-### Execution Governance
-
-Governance must extend beyond prompts, policies, and tool interfaces.
-
-A control that the executing process can route around is not an effective control.
-
-### Governed Capabilities
-
-Technical access does not automatically establish authority.
-
-Identity, credentials, reachability, and tool availability are distinct from the admissibility of a specific action.
-
-### Independent Validation
-
-Execution should not be treated as proof of success.
-
-Consequential actions should produce externally verifiable evidence of the resulting state.
-
-### Governed Autonomy
-
-The objective is not to make autonomous systems less capable.
-
-It is to create execution environments capable of safely supporting systems whose capabilities continue to grow.
-
-## About KeyWow
-
-KeyWow works on Constitutional Computing and Governed Autonomy.
-
-Our research focuses on how increasingly autonomous systems can remain governable at the point where proposed actions become real state changes.
-
-Website:
-
-https://keywowglobal.com
-
-## Repository Scope
-
-This repository contains public research papers, technical papers, field analysis, experimental research, and the Constitutional Computing Public Reference Harness.
-
-The public reference harness is a synthetic, non-production software artifact located in `reference-harness/` and is separately licensed under the BSD 3-Clause License contained in `reference-harness/LICENSE`.
-
-The presence of the public reference harness does not imply publication or licensing of KeyWow production architecture, proprietary algorithms, private governance mechanisms, trade secrets, customer configurations, unpublished software, or other proprietary technology.
-
-It does not contain KeyWow's proprietary implementation architecture, internal system design, algorithms, thresholds, production controls, confidential technical mechanisms, or trade-secret materials.
-
-## License
-
-Unless otherwise stated, public research and documentation in this repository are made available under the terms described in:
-
-[LICENSE.md](LICENSE.md)
-
-## Citation
-
-[CITATION.cff](CITATION.cff) describes the **Constitutional Computing: Public Research** collection.
-
-Individual papers should be cited using the citation information in their own README files.
+Cite the [collection](CITATION.cff), the individual paper, or the [exact harness release](https://github.com/KeyWow-Global/constitutional-computing/releases/tag/harness-v0.1.0), according to the artifact used. The [repository license](LICENSE.md) describes the terms for written and visual materials. Public harness source is separately available under its [BSD 3-Clause license](reference-harness/LICENSE). [KeyWow Global](https://keywowglobal.com)
