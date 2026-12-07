@@ -6,6 +6,8 @@ An open research initiative on computational capability, execution authority, an
 
 A system may have the tools to act while lacking a fact that makes a specific action admissible. In the public harness, one supplied request is admitted and another remains unresolved because context is missing. You can inspect both outcomes locally.
 
+Explore the [Authority Gap Lab](https://keywow-global.github.io/constitutional-computing/) to see five interactive examples of published synthetic fixture outcomes. Reproduce the full suite locally with the public harness below.
+
 ## Reproduce the public evidence
 
 Start with the [offline quickstart](quickstart/README.md) and the [Public Conformance Suite](quickstart/CONFORMANCE.md). On Windows with Python 3.12, **50 automated tests passed**, including the **12-test adversarial subset**, and **all 14 published fixtures matched** from source and an offline installation of the release wheel. The wheel SHA-256 matched the published asset digest.
