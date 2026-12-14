@@ -21,6 +21,7 @@ For a documented independent replay, use the [replication protocol](quickstart/R
 - **The Authority Gap** examines how authority, context, composition, evidence and adaptation shape governed autonomy. [Overview](research-papers/the-authority-gap/README.md) · [PDF](research-papers/the-authority-gap/the-authority-gap-research-paper-01.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.24224861)
 - **Beyond Policy-as-Code** relates runtime admissibility to reference monitors, capability security and policy enforcement. [Overview](technical-papers/beyond-policy-as-code/README.md) · [PDF](technical-papers/beyond-policy-as-code/beyond-policy-as-code.pdf) · [References](references/beyond-policy-as-code.md)
 - **Hugging Face field analysis** presents KeyWow's interpretation of a documented incident. [Overview](field-analysis/hugging-face-autonomous-execution/README.md) · [PDF](field-analysis/hugging-face-autonomous-execution/what-the-hugging-face-incident-teaches.pdf) · [Primary sources](references/primary-sources.md)
+- **The Future Can Break the Secrets of Today** is a field analysis of quantum risk, evolving cryptographic trust and the continuity of authority for autonomous consequences. [Overview](field-analysis/the-future-can-break-the-secrets-of-today/README.md) · [PDF](field-analysis/the-future-can-break-the-secrets-of-today/the-future-can-break-the-secrets-of-today.pdf) · [References](references/the-future-can-break-the-secrets-of-today.md)
 
 ## Contribute, cite, and reuse
 
