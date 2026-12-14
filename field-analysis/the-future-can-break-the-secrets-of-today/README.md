@@ -69,6 +69,10 @@ This publication has no DOI. The repository-level [`CITATION.cff`](../../CITATIO
 
 A matching hash confirms that the file is unchanged. It does not establish scientific validity or legal authenticity.
 
+## Institutional Authorship and AI-Assisted Research
+
+This Field Analysis was developed under the intellectual and editorial direction of Hermes Ruiz, KeyWow Global LLC. AI-assisted tools supported research, analysis, drafting, document production, and technical review. KeyWow Global LLC retains responsibility for the published content, architectural interpretations, and institutional conclusions.
+
 ## About KeyWow
 
 KeyWow develops architecture for **Governed Autonomy**: keeping consequential autonomous execution subject to independent, enforceable and verifiable governance.
